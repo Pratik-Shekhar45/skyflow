@@ -1,0 +1,8 @@
+# Local IDE / Agent folders
+.agents/
+.gemini/
+
+# OS Files
+Thumbs.db
+Desktop.ini
+.DS_Store

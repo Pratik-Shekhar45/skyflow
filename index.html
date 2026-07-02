@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyFlow | Premium Weather Forecast Dashboard</title>
+  <meta name="description" content="Experience real-time weather forecasts, hourly trends, and weekly updates with stunning animations and a sleek glassmorphic design.">
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Dynamic Animated Weather Background -->
+  <div id="weather-bg" class="weather-bg-clear"></div>
+  <div id="weather-particles"></div>
+
+  <div class="app-container">
+    <!-- Header Controls -->
+    <header class="main-header glass-card">
+      <div class="brand">
+        <i data-lucide="cloud-lightning" class="brand-icon"></i>
+        <h1>SkyFlow</h1>
+      </div>
+      
+      <div class="search-section">
+        <div class="search-wrapper">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="search-input" placeholder="Search city or postal code..." autocomplete="off">
+          <button id="geo-btn" class="icon-btn" title="Detect Location">
+            <i data-lucide="map-pin"></i>
+          </button>
+          
+          <!-- Search Dropdown Suggestions -->
+          <div id="suggestions-list" class="suggestions-dropdown hidden"></div>
+        </div>
+      </div>
+
+      <div class="settings-control">
+        <span class="unit-label">°C</span>
+        <label class="switch">
+          <input type="checkbox" id="unit-toggle">
+          <span class="slider round"></span>
+        </label>
+        <span class="unit-label">°F</span>
+      </div>
+    </header>
+
+    <!-- Quick Bookmark List -->
+    <div id="favorites-bar" class="favorites-bar hidden">
+      <!-- Dynamically filled with saved locations -->
+    </div>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid">
+      
+      <!-- LEFT COLUMN: CURRENT WEATHER & DETAILS -->
+      <section class="left-column">
+        <!-- Current Weather Overview -->
+        <article class="glass-card current-weather-card">
+          <div class="card-header">
+            <div class="location-info">
+              <h2 id="location-name">Loading...</h2>
+              <p id="current-time">---</p>
+            </div>
+            <button id="favorite-btn" class="icon-btn fav-btn" title="Save Location">
+              <i data-lucide="star" id="favorite-icon"></i>
+            </button>
+          </div>
+          
+          <div class="weather-main-info">
+            <div class="temp-container">
+              <span id="current-temp">--</span><span class="temp-unit">°</span>
+            </div>
+            <div id="weather-icon-container" class="weather-icon-large">
+              <!-- Animated SVG will be injected here -->
+            </div>
+          </div>
+          
+          <div class="weather-status-info">
+            <p id="weather-description">Please wait...</p>
+            <div class="temp-range">
+              <span>H: <strong id="temp-max">--°</strong></span>
+              <span>L: <strong id="temp-min">--°</strong></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Weather Details Grid -->
+        <article class="glass-card details-card">
+          <h3>Weather Metrics</h3>
+          <div class="metrics-grid">
+            <div class="metric-item">
+              <div class="metric-icon-wrap">
+                <i data-lucide="thermometer"></i>
+              </div>
+              <div class="metric-data">
+                <span class="metric-label">RealFeel</span>
+                <span id="metric-realfeel" class="metric-value">--°</span>
+              </div>
+            </div>
+            
+            <div class="metric-item">
+              <div class="metric-icon-wrap">
+                <i data-lucide="droplets"></i>
+              </div>
+              <div class="metric-data">
+                <span class="metric-label">Humidity</span>
+                <span id="metric-humidity" class="metric-value">--%</span>
+              </div>
+            </div>
+            
+            <div class="metric-item">
+              <div class="metric-icon-wrap">
+                <i data-lucide="wind"></i>
+              </div>
+              <div class="metric-data">
+                <span class="metric-label">Wind Speed</span>
+                <span id="metric-wind" class="metric-value">-- km/h</span>
+              </div>
+            </div>
+            
+            <div class="metric-item">
+              <div class="metric-icon-wrap">
+                <i data-lucide="sun"></i>
+              </div>
+              <div class="metric-data">
+                <span class="metric-label">UV Index</span>
+                <span id="metric-uv" class="metric-value">--</span>
+              </div>
+            </div>
+            
+            <div class="metric-item">
+              <div class="metric-icon-wrap">
+                <i data-lucide="cloud-rain"></i>
+              </div>
+              <div class="metric-data">
+                <span class="metric-label">Precipitation</span>
+                <span id="metric-precip" class="metric-value">--%</span>
+              </div>
+            </div>
+            
+            <div class="metric-item">
+              <div class="metric-icon-wrap">
+                <i data-lucide="gauge"></i>
+              </div>
+              <div class="metric-data">
+                <span class="metric-label">Pressure</span>
+                <span id="metric-pressure" class="metric-value">-- hPa</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- RIGHT COLUMN: FORECASTS -->
+      <section class="right-column">
+        <!-- Hourly Forecast & Trend Chart -->
+        <article class="glass-card hourly-card">
+          <h3>24-Hour Forecast</h3>
+          
+          <!-- Interactive Trend Line Chart -->
+          <div class="chart-container">
+            <svg id="temp-trend-chart" viewBox="0 0 800 120" preserveAspectRatio="none">
+              <!-- SVG path and grid lines will be dynamically injected here -->
+            </svg>
+          </div>
+
+          <!-- Horizontal Hourly Cards list -->
+          <div id="hourly-list" class="hourly-list">
+            <!-- Dynamically populated hourly entries -->
+          </div>
+        </article>
+
+        <!-- 7-Day Forecast -->
+        <article class="glass-card weekly-card">
+          <h3>7-Day Forecast</h3>
+          <div id="weekly-list" class="weekly-list">
+            <!-- Dynamically populated weekly entries -->
+          </div>
+        </article>
+      </section>
+      
+    </main>
+
+    <footer class="app-footer">
+      <p>Data powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> & <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Geocoding API</a>. Designed with ❤️</p>
+    </footer>
+  </div>
+
+  <!-- Main JavaScript Application -->
+  <script src="app.js"></script>
+</body>
+</html>
