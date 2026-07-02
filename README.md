@@ -2,7 +2,10 @@
 
 SkyFlow is a premium, high-fidelity weather forecast web application built with vanilla HTML5, CSS3, and modern JavaScript. It uses the Open-Meteo Weather and Geocoding APIs to deliver real-time conditions, 24-hour trends, and weekly forecasts with no third-party JavaScript dependencies.
 
-![Preview](preview.png) *(Placeholder or link to local running version)*
+### 🔗 **Live Demo Link**: [https://pratik-shekhar45.github.io/skyflow/](https://pratik-shekhar45.github.io/skyflow/)
+
+*Note: If accessing the page for the first time, make sure GitHub Pages is enabled under repository settings (Settings > Pages > Branch: main > Save).*
+
 
 ## Features
 
